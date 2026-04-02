@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Gift for You Love! 🎁</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --p-pink: #ff758c;
+            --s-pink: #ffb3ba;
+            --teddy: #b07d62;
+            --bg: #fff5f7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #heartCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Container Slide */
+        .main-wrapper {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1);
+            z-index: 10;
+        }
+
+        section {
+            min-width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        /* --- SLIDE 1: ENVELOPE & TEDDY --- */
+        .envelope-wrapper {
+            cursor: pointer;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Boneka Teddy CSS */
+        .teddy {
+            position: absolute;
+            top: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        .teddy-head {
+            width: 60px; height: 50px; background: var(--teddy);
+            border-radius: 50% 50% 45% 45%; position: relative;
+        }
+        .ear { width: 20px; height: 20px; background: var(--teddy); border-radius: 50%; position: absolute; top: -5px; }
+        .ear.l { left: -5px; } .ear.r { right: -5px; }
+        .eye { width: 6px; height: 6px; background: #333; border-radius: 50%; position: absolute; top: 20px; }
+        .eye.l { left: 15px; } .eye.r { right: 15px; }
+        .nose { width: 8px; height: 5px; background: #7c5441; border-radius: 40%; position: absolute; top: 30px; left: 26px; }
+
+        .envelope {
+            width: 280px;
+            height: 180px;
+            background: #ff8fa3;
+            position: relative;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 100px solid #ffb3ba;
+            z-index: 5;
+        }
+        .tap-text {
+            margin-top: 30px;
+            font-weight: 300;
+            color: var(--p-pink);
+            letter-spacing: 2px;
+            animation: blink 1.5s infinite;
+        }
+
+        /* --- SLIDE 2: THE CARD CONTENT --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 2px solid white;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(255, 117, 140, 0.2);
+            position: relative;
+        }
+
+        .deco-item {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: bounce 2s infinite ease-in-out;
+        }
+        .deco-1 { top: -30px; left: -20px; }
+        .deco-2 { bottom: -30px; right: -20px; animation-delay: 0.5s; }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--p-pink);
+            margin-bottom: 20px;
+        }
+
+        p.message {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: bold;
+            color: var(--p-pink);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(10deg); }
+        }
+        @keyframes blink { 50% { opacity: 0.3; } }
+    </style>
+</head>
+<body>
+
+    <canvas id="heartCanvas"></canvas>
+
+    <div class="main-wrapper" id="wrapper">
+        <section>
+            <div class="envelope-wrapper" onclick="openLetter()">
+                <div class="teddy">
+                    <div class="ear l"></div><div class="ear r"></div>
+                    <div class="teddy-head">
+                        <div class="eye l"></div><div class="eye r"></div>
+                        <div class="nose"></div>
+                    </div>
+                </div>
+                <div class="envelope"></div>
+            </div>
+            <p class="tap-text">KLIK AMPLOPNYA ✨</p>
+        </section>
+
+        <section>
+            <div class="glass-card">
+                <div class="deco-item deco-1">🧸</div>
+                <div class="deco-item deco-2">🌸</div>
+                
+                <h2>Happy Birthday Love!</h2>
+                <p class="message">
+                    "Selamat bertambah usia untuk seseorang yang selalu punya cara buat bikin hari-hariku jadi lebih berwarna. Semoga tahun ini kamu lebih banyak ketawa, lebih sering bahagia, dan selalu dikelilingi hal-hal baik."
+                </p>
+                
+                <p class="signature">By Me Your Boyfriend</p>
+            </div>
+            
+            <button onclick="goBack()" style="margin-top: 30px; background: none; border: none; color: var(--p-pink); cursor: pointer; text-decoration: underline;">Tutup Surat</button>
+        </section>
+    </div>
+
+    <script>
+        // Transisi Slide
+        function openLetter() {
+            document.getElementById('wrapper').style.transform = 'translateX(-100%)';
+        }
+
+        function goBack() {
+            document.getElementById('wrapper').style.transform = 'translateX(0)';
+        }
+
+        // Hujan Hati (Canvas)
+        const canvas = document.getElementById('heartCanvas');
+        const ctx = canvas.getContext('2d');
+        let hearts = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Heart {
+            constructor() { this.init(); }
+            init() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * -canvas.height;
+                this.size = Math.random() * 7 + 3;
+                this.speed = Math.random() * 1.2 + 0.5;
+                this.opacity = Math.random() * 0.4 + 0.1;
+                this.sway = Math.random() * 2;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = '#ff758c';
+                ctx.beginPath();
+                const s = this.size;
+                ctx.moveTo(this.x, this.y);
+                ctx.bezierCurveTo(this.x, this.y-s/2, this.x-s, this.y-s/2, this.x-s, this.y);
+                ctx.bezierCurveTo(this.x-s, this.y+s, this.x, this.y+s*1.5, this.x, this.y+s*2);
+                ctx.bezierCurveTo(this.x, this.y+s*1.5, this.x+s, this.y+s, this.x+s, this.y);
+                ctx.bezierCurveTo(this.x+s, this.y-s/2, this.x, this.y-s/2, this.x, this.y);
+                ctx.fill(); ctx.restore();
+            }
+            update() {
+                this.y += this.speed;
+                this.x += Math.sin(this.sway) * 0.5;
+                this.sway += 0.02;
+                if (this.y > canvas.height + 20) this.init();
+            }
+        }
+
+        for (let i = 0; i < 45; i++) hearts.push(new Heart());
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hearts.forEach(h => { h.update(); h.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
